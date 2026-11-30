@@ -8,7 +8,34 @@ import test.TestRunner;
 public class LongestCommonPrefix {
 
 	public String longestCommonPrefix(String[] strs) {
-		return "";
+
+		String result = strs[0];
+		boolean foundMatches = false;
+
+		for (int i = 1; i < strs.length; i++) {
+
+			String current = strs[i];
+			int seen = 0;
+
+			for (int j = 0; j < current.length(); j++) {
+				if (result.charAt(j) == current.charAt(j)) {
+					seen++;
+					foundMatches = true;
+				} else {
+					break;
+				}
+			}
+
+			if (seen == 0) {
+				result = current;
+			} else if (seen < result.length()) {
+				result = result.substring(0, seen);
+			}
+		}
+
+		if (!foundMatches) return "";
+
+		return result;
 	}
 
 	@SuppressWarnings("java:S1172")
