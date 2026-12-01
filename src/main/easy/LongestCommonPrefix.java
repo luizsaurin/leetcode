@@ -9,47 +9,41 @@ public class LongestCommonPrefix {
 
 	public String longestCommonPrefix(String[] strs) {
 
-		String result = strs[0];
-		boolean foundMatches = false;
+		StringBuilder sb = new StringBuilder();
 
-		for (int i = 1; i < strs.length; i++) {
+		int idx = 0;
 
-			String current = strs[i];
-			int seen = 0;
-
-			for (int j = 0; j < current.length(); j++) {
-				if (result.charAt(j) == current.charAt(j)) {
-					seen++;
-					foundMatches = true;
-				} else {
-					break;
+		while (idx < strs[0].length()) {
+			
+			char current = strs[0].charAt(idx);
+			
+			for (int i = 1; i < strs.length; i++) {
+	
+				String word = strs[i];
+	
+				if (idx >= word.length() || word.charAt(idx) != current) {
+					return sb.toString();
 				}
 			}
 
-			if (seen == 0) {
-				result = current;
-			} else if (seen < result.length()) {
-				result = result.substring(0, seen);
-			}
+			sb.append(current);
+			idx++;
 		}
 
-		if (!foundMatches)
-			return "";
-
-		return result;
+		return sb.toString();
 	}
 
-	@SuppressWarnings("java:S1172")
+	@SuppressWarnings({"java:S1172", "java:S1192"})
 	public static void main(String[] args) {
 
 		LongestCommonPrefix solution = new LongestCommonPrefix();
 
 		String name = LongestCommonPrefix.class.getSimpleName();
 
-		TestRunner.run(name, new String[] { "flower", "flow", "flight" }, "fl",
-				solution.longestCommonPrefix(new String[] { "flower", "flow", "flight" }));
+		TestRunner.run(name, new String[] { "flower", "flow", "flight" }, "fl", solution.longestCommonPrefix(new String[] { "flower", "flow", "flight" }));
 
-		TestRunner.run(name, new String[] { "dog", "racecar", "car" }, "",
-				solution.longestCommonPrefix(new String[] { "dog", "racecar", "car" }));
+		TestRunner.run(name, new String[] { "flow", "flower" }, "flow", solution.longestCommonPrefix(new String[] { "flow", "flower" }));
+
+		TestRunner.run(name, new String[] { "dog", "racecar", "car" }, "", solution.longestCommonPrefix(new String[] { "dog", "racecar", "car" }));
 	}
 }
