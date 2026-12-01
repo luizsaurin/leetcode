@@ -30,11 +30,9 @@ public class IsPalindrome {
 
         String name = IsPalindrome.class.getSimpleName();
 
-        TestRunner.run(name, 121, true, () -> solution.isPalindrome(121));
-        TestRunner.run(name, -121, false, () -> solution.isPalindrome(-121));
-        TestRunner.run(name, 10, false, () -> solution.isPalindrome(10));
-        TestRunner.run(name, 1221, true, () -> solution.isPalindrome(1221));
-
-        TestRunner.printSummary();
+        TestRunner.run(name, 121, true, solution.isPalindrome(121));
+        TestRunner.run(name, -121, false, solution.isPalindrome(-121));
+        TestRunner.run(name, 10, false, solution.isPalindrome(10));
+        TestRunner.run(name, 1221, true, solution.isPalindrome(1221));
     }
 }
